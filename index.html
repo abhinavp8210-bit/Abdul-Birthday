@@ -3,308 +3,390 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abdul | The Birthday Experience</title>
+<meta name="theme-color" content="#08060d">
+<title>Abdul | A Birthday Universe</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#05050a;color:white;
+ margin:0;background:#08060d;color:#fff0ce;
  font-family:Georgia,serif;overflow:hidden;
+ min-height:100vh;
 }
-#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.star{position:absolute;color:#e8c77b;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-#app{min-height:100dvh;display:grid;place-items:center;
- position:relative;text-align:center;padding:22px}
-.scene{display:none;width:100%;max-width:650px;animation:enter 1.3s ease both}
-.scene.active{display:block}
+#stars{position:fixed;inset:0;pointer-events:none}
+.star{
+ position:absolute;color:#f5d58a;
+ animation:twinkle 2s infinite alternate;
+ text-shadow:0 0 15px gold;
+}
+@keyframes twinkle{
+ to{opacity:.12;transform:scale(.4) rotate(50deg)}
+}
+#app{
+ height:100svh;display:flex;align-items:center;
+ justify-content:center;padding:55px 18px 90px;
+ position:relative;z-index:2;
+ background:radial-gradient(ellipse at top,#302039,#08060d 70%);
+}
+.page{
+ display:none;width:min(100%,520px);
+ max-height:calc(100svh - 155px);
+ overflow:auto;text-align:center;
+ animation:enter 1s ease both;
+}
+.page.active{display:block}
 @keyframes enter{
- from{opacity:0;transform:scale(.92) translateY(20px);filter:blur(10px)}
- to{opacity:1;transform:scale(1);filter:blur(0)}
+ from{opacity:0;transform:translateY(35px) scale(.94);filter:blur(7px)}
+ to{opacity:1;transform:none;filter:blur(0)}
 }
-.gold{color:#edcc83;text-shadow:0 0 24px #bd852e}
-.eyebrow{letter-spacing:5px;font:11px Arial;color:#c4a66c}
-h1{font-size:clamp(42px,11vw,82px);margin:18px 0}
-h2{font-size:clamp(27px,7vw,46px);color:#e8c77b}
-p{font-size:17px;line-height:1.8;color:#ded9d1}
-button{
- background:linear-gradient(120deg,#f7d994,#a97731);
- border:1px solid #fbe5aa;border-radius:40px;
- padding:15px 28px;color:#17100a;font-weight:bold;
- font-size:15px;letter-spacing:1px;cursor:pointer;
- margin:12px
+.gold{color:#f3d48b}
+.kicker{
+ font:10px Arial;letter-spacing:5px;
+ color:#d8bd82;margin-bottom:17px;
 }
-button:disabled{opacity:.5}
-#photoBox{
- position:relative;width:min(88vw,470px);height:min(54vh,510px);
- margin:25px auto;display:grid;place-items:center;
+h1{
+ font-size:clamp(40px,11vw,65px);
+ color:#f3d48b;line-height:1;
+ text-shadow:0 0 30px #d7a74d77;
 }
-#photo{
- max-width:100%;max-height:100%;width:100%;height:100%;
- object-fit:contain;border:2px solid #c69b52;
- border-radius:12px;box-shadow:0 0 35px #bc8a3955;
- opacity:0;
+h2{color:#f3d48b;font-size:32px}
+.message{
+ font-size:19px;line-height:1.7;
+ font-style:italic;color:#eee1ce;
 }
-.reveal #photo{animation:photoReveal 3s ease forwards}
-@keyframes photoReveal{
- 0%{opacity:0;transform:scale(.65) rotateY(65deg);filter:blur(20px) brightness(3)}
- 45%{opacity:.5;filter:blur(5px) brightness(2)}
- 100%{opacity:1;transform:scale(1) rotateY(0);filter:blur(0) brightness(1)}
+.line{
+ width:100px;height:1px;
+ background:linear-gradient(90deg,transparent,gold,transparent);
+ margin:22px auto;
 }
-.portal #photo{animation:portal 3s ease forwards}
-@keyframes portal{
- 0%{opacity:0;clip-path:circle(0);transform:scale(.5) rotate(-15deg)}
- 60%{opacity:1;clip-path:circle(75%);transform:scale(1.08)}
- 100%{clip-path:circle(100%);transform:scale(1)}
+.photo{
+ width:min(78vw,310px);height:min(85vw,340px);
+ padding:8px;margin:20px auto;
+ border:1px solid #f5d58a;
+ border-radius:16px;
+ box-shadow:0 0 35px #d8ad5b55,0 20px 60px #000;
+ transform:rotate(-2deg);
+ position:relative;
 }
-.glass #photo{animation:glass 3s ease forwards}
-@keyframes glass{
- 0%{opacity:0;transform:scale(1.5) rotate(8deg);filter:blur(18px)}
- 55%{opacity:1;filter:blur(0) contrast(1.8)}
- 100%{transform:scale(1);filter:contrast(1)}
+.photo img{
+ width:100%;height:100%;object-fit:cover;
+ border-radius:10px;background:#21182a;
 }
-.time #photo{animation:time 3s ease forwards}
-@keyframes time{
- 0%{opacity:0;transform:rotate(-180deg) scale(.1);filter:blur(12px)}
- 75%{opacity:1;transform:rotate(8deg) scale(1.05)}
- 100%{transform:rotate(0) scale(1)}
+.caption{
+ color:#e5c982;font:10px Arial;
+ letter-spacing:4px;
 }
-.galaxy #photo{animation:galaxy 3s ease forwards}
-@keyframes galaxy{
- 0%{opacity:0;transform:scale(.1) rotate(100deg);filter:brightness(4) blur(12px)}
- 70%{opacity:1;transform:scale(1.1) rotate(-5deg)}
- 100%{transform:scale(1) rotate(0);filter:brightness(1)}
+.btn{
+ background:#17111f;color:#f5d58a;
+ border:1px solid #e2c078;
+ padding:13px 19px;border-radius:30px;
+ letter-spacing:2px;font-size:10px;
+ margin:8px;cursor:pointer;
 }
-.royal #photo{animation:royal 3s ease forwards}
-@keyframes royal{
- 0%{opacity:0;transform:translateY(100px) scale(.6);filter:sepia(1) brightness(3)}
- 100%{opacity:1;transform:translateY(0) scale(1);filter:sepia(0)}
+.primary{
+ background:linear-gradient(120deg,#f5dc9b,#ad7d37);
+ color:#17101a;border:0;font-weight:bold;
 }
-.wish{font-size:clamp(16px,4vw,21px);font-style:italic;
- line-height:1.8;max-width:570px;margin:20px auto}
-.line{width:80px;height:1px;background:#d4aa62;margin:22px auto}
-#loading{color:#e6c27a;font:13px Arial;letter-spacing:2px}
-#gift{font-size:90px;display:block;animation:bounce 2s infinite}
-@keyframes bounce{50%{transform:translateY(-18px) rotate(5deg)}}
-#letter{display:none;border:1px solid #b38b4c;
- padding:22px;margin-top:18px;background:#151019}
-.fire{position:fixed;font-size:25px;animation:burst 2s ease-out forwards;pointer-events:none}
-@keyframes burst{
- from{opacity:1;transform:translate(0,0) scale(.3)}
- to{opacity:0;transform:translate(var(--x),var(--y)) scale(2) rotate(180deg)}
+#top{
+ position:fixed;top:12px;left:12px;right:12px;
+ display:flex;justify-content:space-between;
+ z-index:5;font:10px Arial;color:#e6cc8a;
+ letter-spacing:2px;
 }
-#progress{position:fixed;bottom:0;left:0;height:3px;
- background:#e5bc6e;width:0;transition:width 1s}
+#bottom{
+ position:fixed;bottom:15px;left:0;right:0;
+ display:flex;justify-content:center;z-index:5;
+}
+#progress{
+ position:fixed;bottom:0;left:0;height:3px;
+ background:linear-gradient(90deg,#b58a40,#fff0b2);
+ width:0;transition:width .5s;z-index:6;
+}
+.envelope{
+ width:220px;height:145px;margin:35px auto;
+ position:relative;cursor:pointer;
+}
+.env{
+ position:absolute;inset:0;
+ background:linear-gradient(135deg,#f3d58c,#93622f);
+ clip-path:polygon(0 0,100% 0,50% 65%);
+}
+.envbase{
+ position:absolute;inset:0;
+ background:#a7783d;border-radius:7px;
+}
+.paper{
+ position:absolute;top:-25px;left:15px;right:15px;
+ height:115px;background:#fff0d0;color:#5c3b20;
+ padding:25px 5px;font-style:italic;
+ transition:.7s;
+}
+.envelope.open .paper{transform:translateY(-60px)}
+.envelope.open .env{transform:rotateX(180deg)}
+#music{position:fixed;right:12px;top:10px;z-index:8}
+#fireworks{
+ position:fixed;inset:0;pointer-events:none;z-index:7;
+}
 </style>
 </head>
+
 <body>
 <div id="stars"></div>
-<div id="progress"></div>
+<canvas id="fireworks"></canvas>
+
+<div id="top">
+ <span id="chapter">A STORY FOR ABDUL</span>
+ <button class="btn" id="music">♫ MUSIC OFF</button>
+</div>
 
 <main id="app">
 
-<section class="scene active" id="intro">
- <div class="eyebrow">A SPECIAL PRODUCTION BY ABHINAV PRATAP</div>
+<section class="page active">
+ <div class="kicker">A SPECIAL DAY · A SPECIAL STORY</div>
+ <h1>ABDUL'S<br>BIRTHDAY<br>UNIVERSE</h1>
  <div class="line"></div>
- <h2>Some stories are...</h2>
- <h1 class="gold">TIMELESS</h1>
- <p>Not every special moment needs an explanation.<br>
- Some deserve their own movie.</p>
- <div class="line"></div>
- <p style="letter-spacing:4px">A SURPRISE AWAITS YOU</p>
- <button onclick="start()">ENTER THE EXPERIENCE ✦</button>
-</section>
-
-<section class="scene" id="countdown">
- <div class="eyebrow">THE MOMENT HAS ARRIVED</div>
- <h1 class="gold" id="count">3</h1>
- <h2>Get ready, Abdul...</h2>
- <p>Your special story begins now.</p>
-</section>
-
-<section class="scene" id="title">
- <div class="eyebrow">A DAY TO REMEMBER</div>
- <h1 class="gold">ABDUL</h1>
- <div class="line"></div>
- <h2>HAPPY BIRTHDAY</h2>
- <p>Tonight, the entire spotlight belongs to you.</p>
-</section>
-
-<section class="scene" id="photoScene">
- <div class="eyebrow" id="chapter">CHAPTER 01</div>
- <h2 id="photoTitle"></h2>
- <div id="photoBox" class="portal">
-  <img id="photo" alt="Birthday memory">
+ <p class="gold">24 · 12 · 2026</p>
+ <div class="envelope" id="envelope">
+  <div class="envbase"></div>
+  <div class="paper">A little surprise<br>is waiting for you ✦</div>
+  <div class="env"></div>
  </div>
- <div class="line"></div>
- <p class="wish" id="wish"></p>
- <div class="eyebrow">A MEMORY • A MOMENT • A STORY</div>
+ <button class="btn primary" onclick="openStory()">OPEN YOUR SURPRISE ✦</button>
+ <p class="kicker">A MEMORY · A MOMENT · A STORY</p>
 </section>
 
-<section class="scene" id="giftScene">
- <div class="eyebrow">ONE MORE SURPRISE</div>
- <h2>Something special awaits...</h2>
- <span id="gift">🎁</span>
- <p>A little gift, from one friend to another.</p>
- <button onclick="openGift()">UNWRAP YOUR SURPRISE ✦</button>
- <div id="letter">
-  <h2>Dear Abdul,</h2>
-  <p>
-   Life brings many people into our journey,
-   but only a few become genuinely special.
-   I hope your life is filled with happiness,
-   courage, success and unforgettable memories.
-   No matter how far life takes us, may the
-   friendship and good memories always remain.
-  </p>
-  <h2 class="gold">Your friend, Abhinav ❤️</h2>
- </div>
+<section class="page">
+ <div class="kicker">CHAPTER 01 · THE BEGINNING</div>
+ <h2>Today is all about YOU.</h2>
+ <div class="photo"><img alt="Abdul memory 1"></div>
+ <div class="caption">THE FIRST MEMORY</div>
+ <p class="message">Some people make ordinary days extraordinary. Today, the entire universe is celebrating you.</p>
 </section>
 
-<section class="scene" id="final">
- <div class="eyebrow">THE FINAL CHAPTER</div>
- <h1 class="gold">HAPPY<br>BIRTHDAY</h1>
- <h2>ABDUL</h2>
- <div class="line"></div>
- <p class="wish">
- May your life be bigger than your dreams,
- your happiness brighter than the stars,
- and your future more beautiful than
- anything you have imagined.
+<section class="page">
+ <div class="kicker">CHAPTER 02 · GOLDEN MEMORIES</div>
+ <h2>Moments that stay forever.</h2>
+ <div class="photo"><img alt="Abdul memory 2"></div>
+ <div class="caption">A MOMENT TO REMEMBER</div>
+ <p class="message">May every photograph become a beautiful memory and every memory bring a reason to smile.</p>
+</section>
+
+<section class="page">
+ <div class="kicker">CHAPTER 03 · THE GOLDEN LIGHT</div>
+ <h2>Keep shining, Abdul.</h2>
+ <div class="photo"><img alt="Abdul memory 3"></div>
+ <div class="caption">YOUR OWN LITTLE LIGHT</div>
+ <p class="message">May you always find courage in difficult moments and happiness in unexpected places.</p>
+</section>
+
+<section class="page">
+ <div class="kicker">CHAPTER 04 · A NEW JOURNEY</div>
+ <h2>Your next adventure begins.</h2>
+ <div class="photo"><img alt="Abdul memory 4"></div>
+ <div class="caption">A NEW CHAPTER</div>
+ <p class="message">New dreams, new opportunities, beautiful adventures and countless reasons to celebrate.</p>
+</section>
+
+<section class="page">
+ <div class="kicker">CHAPTER 05 · FOREVER FRAME</div>
+ <h2>This memory is yours.</h2>
+ <div class="photo"><img alt="Abdul memory 5"></div>
+ <div class="caption">FOREVER IN THE STORY</div>
+ <p class="message">May the people around you bring happiness, the journey bring lessons and life bring wonderful surprises.</p>
+</section>
+
+<section class="page">
+ <div class="kicker">CHAPTER 06 · MAKE A WISH</div>
+ <h2>Choose your brightest star.</h2>
+ <div style="font-size:90px;color:#f5d58a;text-shadow:0 0 35px gold">✦</div>
+ <p class="message">Some wishes are too special for words. Send yours into the universe.</p>
+ <button class="btn primary" onclick="wish()">SEND MY WISH ✨</button>
+ <p id="wishCount" class="gold">0 WISHES SENT</p>
+</section>
+
+<section class="page">
+ <div class="kicker">CHAPTER 07 · A SECRET LETTER</div>
+ <h2>Something from Abhinav.</h2>
+ <div style="font-size:65px">✉️</div>
+ <button class="btn primary" onclick="letter()">OPEN SECRET LETTER</button>
+ <p id="letter" class="message" style="display:none">
+ Abdul, may your life always be filled with peace,
+ laughter, good health and beautiful surprises.
+ Keep believing in yourself. Keep growing.
+ May this year become one of your most beautiful chapters.
+ <br><br>
+ WITH BEST WISHES · ABHINAV ❤️
  </p>
- <h2 class="gold">ABHINAV PRATAP</h2>
- <p>FOREVER BEST WISHES ✦</p>
- <button onclick="location.reload()">↻ EXPERIENCE AGAIN</button>
+</section>
+
+<section class="page">
+ <div class="kicker">CHAPTER 08 · THE FINAL SURPRISE</div>
+ <h1>HAPPY<br>BIRTHDAY</h1>
+ <div class="line"></div>
+ <p class="message">
+ May every challenge turn into a victory,
+ every dream become a destination,
+ and every new chapter bring something
+ beautiful into your life.
+ </p>
+ <div style="font-size:35px;color:gold">✦ ✧ ✦</div>
+ <p class="gold">MADE WITH BEST WISHES · ABHINAV</p>
+ <button class="btn primary" onclick="replay()">↻ RELIVE YOUR STORY</button>
 </section>
 
 </main>
+
+<div id="bottom">
+ <button class="btn" onclick="back()">← BACK</button>
+ <button class="btn" onclick="next()">NEXT CHAPTER →</button>
+</div>
+<div id="progress"></div>
+
 <script>
-const API="https://api.github.com/repos/abhinavp8210-bit/Abdul-Birthday/contents/";
-let photos=[];
+const pages=[...document.querySelectorAll(".page")];
+const images=[...document.querySelectorAll(".photo img")];
 let current=0;
-let timers=[];
-const scenes=["intro","countdown","title","photoScene","giftScene","final"];
-const titles=[
- "THE GOLDEN PORTAL",
- "THE SHATTERED GLASS",
- "THE TIME MACHINE",
- "THE GALAXY REBIRTH",
- "THE ROYAL REVEAL"
-];
-const effects=["portal","glass","time","galaxy","royal"];
-const wishes=[
-"Some people make ordinary moments extraordinary. May you always remain the person who brings happiness, laughter and unforgettable memories. Happy Birthday, Abdul!",
-"May every challenge turn into a victory, every dream become a destination, and every new chapter bring something beautiful into your life.",
-"Time moves forward, memories stay forever. May your future be filled with moments that are even more beautiful than your best memories.",
-"May your dreams shine brighter than every star in the universe. Never stop believing in yourself, because your best chapters are still waiting to be written.",
-"Above everything, I wish you a lifetime of happiness, success and genuine smiles. You deserve a future as extraordinary as the person you are."
-];
-function show(id){
- document.querySelectorAll(".scene").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+let music=false,ctx=null,timer=null,index=0;
+let wishCount=0;
+
+function show(n){
+ current=(n+pages.length)%pages.length;
+ pages.forEach((p,i)=>p.classList.toggle("active",i===current));
+ document.getElementById("chapter").textContent=
+ "CHAPTER "+String(current+1).padStart(2,"0")+" / "+pages.length;
+ document.getElementById("progress").style.width=
+ ((current+1)/pages.length*100)+"%";
 }
-function progress(n){document.getElementById("progress").style.width=n+"%";}
-function delay(fn,ms){let t=setTimeout(fn,ms);timers.push(t);}
-function stars(){
- const root=document.getElementById("stars");
- for(let i=0;i<55;i++){
-  let s=document.createElement("span");
-  s.className="star";s.textContent=["✦","·","✧"][i%3];
-  s.style.left=Math.random()*100+"%";
-  s.style.top="-10px";
-  s.style.animationDuration=(4+Math.random()*7)+"s";
-  s.style.animationDelay=(Math.random()*5)+"s";
-  root.appendChild(s);
- }
+function next(){startMusic();show(current===pages.length-1?0:current+1)}
+function back(){show(current-1)}
+function replay(){show(0)}
+function openStory(){
+ document.getElementById("envelope").classList.add("open");
+ startMusic();
+ setTimeout(next,700);
 }
-async function loadPhotos(){
- document.getElementById("loading")?.remove();
- try{
-  const r=await fetch(API);
-  if(!r.ok)throw Error("Could not load repository");
-  const data=await r.json();
-  photos=data.filter(x=>/^compressed_.*\.(jpg|jpeg|png)$/i.test(x.name))
-    .sort((a,b)=>a.name.localeCompare(b.name));
-  if(photos.length<5)throw Error("Five photos not found");
-  photos=photos.slice(0,5);
-  return true;
- }catch(e){
-  alert("Photos load nahi ho paayi. Internet aur GitHub repository check karo, phir refresh karo.");
-  return false;
- }
-}
-function start(){
- stars();
- show("countdown");
- let n=3;
- document.getElementById("count").textContent=n;
- let interval=setInterval(()=>{
-  n--;
-  document.getElementById("count").textContent=n>0?n:"GO!";
-  if(n<=0){
-   clearInterval(interval);
-   delay(async()=>{
-    if(await loadPhotos())showTitle();
-   },900);
-  }
- },1000);
-}
-function showTitle(){
- show("title");progress(12);
- delay(()=>showPhoto(0),7500);
-}
-function showPhoto(i){
- current=i;
- show("photoScene");
- progress(15+i*13);
- const box=document.getElementById("photoBox");
- box.className=effects[i];
- document.getElementById("chapter").textContent="CHAPTER 0"+(i+1);
- document.getElementById("photoTitle").textContent=titles[i];
- const img=document.getElementById("photo");
- img.style.animation="none";
- img.style.opacity=0;
- img.src=photos[i].download_url;
- img.onload=()=>{
-  void img.offsetWidth;
-  img.style.animation="";
-  box.classList.remove("reveal");
-  void box.offsetWidth;
-  box.classList.add("reveal");
- };
- document.getElementById("wish").textContent=wishes[i];
- delay(()=>{
-  if(i<4)showPhoto(i+1);
-  else showGift();
- },30000);
-}
-function showGift(){
- progress(82);
- show("giftScene");
-}
-function openGift(){
- document.getElementById("gift").textContent="💝";
+function letter(){
  document.getElementById("letter").style.display="block";
- document.querySelector("#giftScene button").style.display="none";
- delay(showFinal,13000);
+ fireworks(3);
 }
-function showFinal(){
- progress(100);
- show("final");
- fireworks();
+function wish(){
+ wishCount++;
+ document.getElementById("wishCount").textContent=
+ wishCount+" WISHES SENT";
+ fireworks(5);
 }
-function fireworks(){
- for(let j=0;j<100;j++){
-  let f=document.createElement("div");
-  f.className="fire";
-  f.textContent=["✦","✨","★","🎉"][j%4];
-  f.style.left=(10+Math.random()*80)+"%";
-  f.style.top=(25+Math.random()*45)+"%";
-  f.style.setProperty("--x",(Math.random()*400-200)+"px");
-  f.style.setProperty("--y",(Math.random()*400-200)+"px");
-  document.body.appendChild(f);
-  setTimeout(()=>f.remove(),2300);
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5];
+function playNote(f){
+ if(!ctx||!music)return;
+ let t=ctx.currentTime;
+ let o=ctx.createOscillator();
+ let g=ctx.createGain();
+ o.type="sine";o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,t);
+ g.gain.exponentialRampToValueAtTime(.035,t+.06);
+ g.gain.exponentialRampToValueAtTime(.0001,t+.7);
+ o.connect(g);g.connect(ctx.destination);
+ o.start(t);o.stop(t+.75);
+}
+function startMusic(){
+ if(!music)return;
+ if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
+ if(ctx.state==="suspended")ctx.resume();
+ if(timer)return;
+ timer=setInterval(()=>{
+ playNote(melody[index++%melody.length]);
+ },450);
+}
+document.getElementById("music").onclick=()=>{
+ music=!music;
+ document.getElementById("music").textContent=
+ music?"♫ MUSIC ON":"♫ MUSIC OFF";
+ if(music)startMusic();
+ else if(timer){clearInterval(timer);timer=null}
+};
+
+function fireworks(count){
+ const c=document.getElementById("fireworks");
+ const g=c.getContext("2d");
+ c.width=innerWidth;c.height=innerHeight;
+ let particles=[];
+ for(let k=0;k<count;k++){
+ let x=Math.random()*c.width;
+ let y=Math.random()*c.height*.6;
+ for(let i=0;i<45;i++){
+ let a=Math.PI*2*i/45;
+ let v=1+Math.random()*3;
+ particles.push({x,y,vx:Math.cos(a)*v,
+ vy:Math.sin(a)*v,life:60});
+ }}
+ let frame=0;
+ function draw(){
+ g.clearRect(0,0,c.width,c.height);
+ particles.forEach(p=>{
+ if(p.life<=0)return;
+ p.x+=p.vx;p.y+=p.vy;p.life--;
+ g.globalAlpha=p.life/60;
+ g.fillStyle="#f5d58a";
+ g.beginPath();g.arc(p.x,p.y,2,0,7);g.fill();
+ });
+ g.globalAlpha=1;
+ if(++frame<65)requestAnimationFrame(draw);
+ }
+ draw();
+}
+const sky=document.getElementById("stars");
+for(let i=0;i<65;i++){
+ let s=document.createElement("span");
+ s.className="star";
+ s.textContent=i%4===0?"✦":"✧";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.fontSize=(8+Math.random()*13)+"px";
+ s.style.animationDuration=(1+Math.random()*3)+"s";
+ sky.appendChild(s);
+}
+
+// Automatically find compressed photos in the GitHub Pages repository.
+async function loadPhotos(){
+ try{
+ const owner="abhinavp8210-bit";
+ const repoData=await fetch(
+ `https://api.github.com/users/${owner}/repos?per_page=100`
+ ).then(r=>r.ok?r.json():[]);
+ const repo=repoData.find(r=>r.name===owner+".github.io");
+ if(!repo)throw Error("Repository not found");
+ const files=await fetch(
+ `https://api.github.com/repos/${owner}/${repo.name}/contents`
+ ).then(r=>r.ok?r.json():[]);
+ const photos=files.filter(f=>
+ f.type==="file"&&
+ /^compressed[_-]?.*\.(jpg|jpeg|png|webp)$/i.test(f.name)
+ ).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+ photos.slice(0,5).forEach((f,i)=>{
+ if(images[i])images[i].src=f.download_url;
+ });
+ }catch(e){
+ console.log("Automatic photo loading unavailable:",e);
  }
 }
+loadPhotos();
+
+let startX=0;
+document.addEventListener("touchstart",e=>{
+ startX=e.changedTouches[0].screenX;
+},{passive:true});
+document.addEventListener("touchend",e=>{
+ let dx=e.changedTouches[0].screenX-startX;
+ if(Math.abs(dx)>80)dx<0?next():back();
+},{passive:true});
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")next();
+ if(e.key==="ArrowLeft")back();
+});
+document.getElementById("app").addEventListener("click",e=>{
+ if(e.target.closest("button")||e.target.closest(".envelope"))return;
+ if(current>0)next();
+});
 </script>
 </body>
 </html>
