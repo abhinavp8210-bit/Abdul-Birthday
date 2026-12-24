@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Abdul</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#080519;color:white;
+  font-family:Arial,sans-serif;overflow:hidden;
+}
+#sky{
+  position:fixed;inset:0;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 15% 25%,#48216e,transparent 55%),
+    radial-gradient(ellipse at 85% 80%,#173b70,transparent 55%),
+    #080519;
+}
+.star{
+  position:absolute;background:white;border-radius:50%;
+  animation:twinkle 2.5s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.6)}
+  to{opacity:1;transform:scale(1.3)}
+}
+.screen{
+  position:absolute;inset:0;display:none;
+  flex-direction:column;align-items:center;gap:18px;
+  padding:72px 22px 28px;text-align:center;
+  overflow-y:auto;
+}
+.screen.active{display:flex}
+.screen > :first-child{margin-top:auto}
+.screen > :last-child{margin-bottom:auto}
+h1{
+  font-size:clamp(32px,9vw,62px);margin:0;
+  text-shadow:0 0 22px #c58aff;
+}
+p{font-size:17px;line-height:1.6;margin:0;max-width:440px}
+button{
+  border:1px solid #e1b4ff;border-radius:40px;
+  background:linear-gradient(120deg,#7034ca,#cf4a9a);
+  color:white;padding:14px 24px;font-size:16px;
+  cursor:pointer;box-shadow:0 0 20px #a34df966;
+}
+#music{
+  position:fixed;top:12px;right:12px;z-index:20;
+  padding:9px 14px;font-size:14px;
+}
+.portal{
+  width:min(72vw,290px);aspect-ratio:1;
+  padding:7px;border-radius:50%;
+  background:conic-gradient(#ff56be,#8b5cff,#40dfff,#ff56be);
+  box-shadow:0 0 35px #a35bff;
+  animation:float 3s infinite ease-in-out;
+}
+.portal img{
+  width:100%;height:100%;border-radius:50%;
+  object-fit:cover;display:block;
+}
+@keyframes float{50%{transform:translateY(-10px)}}
+.big{font-size:clamp(75px,24vw,120px)}
+.gift{animation:float 2s infinite ease-in-out}
+.letter{
+  background:#ffffff12;border:1px solid #ffffff40;
+  border-radius:22px;padding:24px;max-width:440px;
+}
+.letter p{margin-top:16px}
+.confetti{
+  position:fixed;top:-20px;width:9px;height:14px;
+  z-index:15;pointer-events:none;
+  animation:fall 3s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .star,.portal,.gift{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<button id="music" onclick="toggleMusic()">♫ Music OFF</button>
+
+<section class="screen active" id="welcome">
+  <h1>✨ A Special Day ✨</h1>
+  <p>24 December 2026</p>
+  <p>Abdul, a surprise is waiting for you.</p>
+  <button onclick="start()">Start the Journey 🚀</button>
+</section>
+
+<section class="screen" id="photos">
+  <p id="counter">Memory 1 / 5</p>
+  <div class="portal">
+    <img id="photo" src="photo1.jpg" alt="Birthday memory">
+  </div>
+  <h1 id="photoTitle"></h1>
+  <p id="photoText"></p>
+  <button id="next" onclick="nextPhoto()">Next Memory →</button>
+</section>
+
+<section class="screen" id="cake">
+  <h1>Make a Wish!</h1>
+  <div class="big" id="flame">🕯️</div>
+  <div class="big">🎂</div>
+  <p>Make a wish, then blow out the candle.</p>
+  <button id="blow" onclick="blowCandle()">Blow the Candle 💨</button>
+</section>
+
+<section class="screen" id="gift">
+  <h1>One More Surprise</h1>
+  <div class="big gift">🎁</div>
+  <button onclick="showLetter()">Open Your Gift</button>
+</section>
+
+<section class="screen" id="letter">
+  <div class="letter">
+    <h1>Happy Birthday Abdul! 🎉</h1>
+    <p>Wishing you a wonderful birthday filled with happiness, success and unforgettable memories.</p>
+    <p>May this new year of your life bring you new opportunities and countless reasons to smile.</p>
+    <p>Stay happy, keep growing and enjoy your special day!</p>
+    <p><b>— Your friend, Abhinav</b></p>
+  </div>
+  <button onclick="replay()">Replay 🔄</button>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>{
+    s.classList.remove("active");
+  });
+  $(id).classList.add("active");
+  $(id).scrollTop=0;
+}
+
+for(let i=0;i<130;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  const size=1+Math.random()*3;
+  s.style.width=size+"px";
+  s.style.height=size+"px";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*3+"s";
+  $("sky").appendChild(s);
+}
+
+const titles=[
+  "The First Memory",
+  "A Special Moment",
+  "Good Times",
+  "Another Memory",
+  "The Final Portal"
+];
+const messages=[
+  "Every picture has a story.",
+  "Some moments deserve to be remembered.",
+  "A collection of unforgettable memories.",
+  "Another moment worth celebrating.",
+  "The birthday surprise is almost here!"
+];
+let index=0;
+
+function renderPhoto(){
+  $("photo").src="photo"+(index+1)+".jpg";
+  $("counter").textContent="Memory "+(index+1)+" / 5";
+  $("photoTitle").textContent=titles[index];
+  $("photoText").textContent=messages[index];
+  $("next").textContent=index===4?"Make a Wish →":"Next Memory →";
+}
+
+function start(){
+  index=0;
+  renderPhoto();
+  show("photos");
+  if(!playing) toggleMusic();
+}
+
+function nextPhoto(){
+  if(index<4){
+    index++;
+    renderPhoto();
+  }else{
+    show("cake");
+  }
+}
+
+function celebrate(){
+  for(let i=0;i<75;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#ff65ba","#ffe066","#7b6aff","#54e6ff"][i%4];
+    c.style.animationDelay=Math.random()+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4200);
+  }
+}
+
+function blowCandle(){
+  $("flame").textContent="✨";
+  $("blow").disabled=true;
+  celebrate();
+  setTimeout(()=>show("gift"),1200);
+}
+
+function showLetter(){
+  show("letter");
+  celebrate();
+}
+
+function replay(){
+  index=0;
+  $("flame").textContent="🕯️";
+  $("blow").disabled=false;
+  show("welcome");
+}
+
+let audio=null;
+let playing=false;
+let musicTimer=null;
+let note=0;
+
+const melody=[
+  262,262,294,262,349,330,
+  262,262,294,262,392,349,
+  262,262,523,440,349,330,294,
+  466,466,440,349,392,349
+];
+
+function chime(freq,start){
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+  osc.type="sine";
+  osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0,start);
+  gain.gain.linearRampToValueAtTime(0.12,start+0.015);
+  gain.gain.exponentialRampToValueAtTime(0.001,start+0.7);
+  osc.connect(gain);
+  gain.connect(audio.destination);
+  osc.start(start);
+  osc.stop(start+0.72);
+  osc.onended=()=>{osc.disconnect();gain.disconnect()};
+}
+
+function playNote(){
+  if(!playing || !audio)return;
+  const freq=melody[note%melody.length];
+  const now=audio.currentTime;
+  chime(freq,now);
+  chime(freq*2,now+0.02);
+  note++;
+}
+
+async function toggleMusic(){
+  try{
+    if(!audio){
+      audio=new (window.AudioContext||window.webkitAudioContext)();
+    }
+    if(playing){
+      playing=false;
+      clearInterval(musicTimer);
+      await audio.suspend();
+      $("music").textContent="♫ Music OFF";
+    }else{
+      await audio.resume();
+      playing=true;
+      playNote();
+      musicTimer=setInterval(playNote,500);
+      $("music").textContent="♫ Music ON";
+    }
+  }catch(e){
+    $("music").textContent="Music unavailable";
+  }
+}
+</script>
+</body>
+</html>
