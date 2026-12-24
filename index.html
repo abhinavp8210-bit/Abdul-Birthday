@@ -10,8 +10,7 @@
 *{box-sizing:border-box}
 body{
  margin:0;background:#08060d;color:#fff0ce;
- font-family:Georgia,serif;overflow:hidden;
- min-height:100vh;
+ font-family:Georgia,serif;overflow:hidden;min-height:100vh;
 }
 #stars{position:fixed;inset:0;pointer-events:none}
 .star{
@@ -73,8 +72,7 @@ h2{color:#f3d48b;font-size:32px}
  border-radius:10px;background:#21182a;
 }
 .caption{
- color:#e5c982;font:10px Arial;
- letter-spacing:4px;
+ color:#e5c982;font:10px Arial;letter-spacing:4px;
 }
 .btn{
  background:#17111f;color:#f5d58a;
@@ -118,8 +116,7 @@ h2{color:#f3d48b;font-size:32px}
 .paper{
  position:absolute;top:-25px;left:15px;right:15px;
  height:115px;background:#fff0d0;color:#5c3b20;
- padding:25px 5px;font-style:italic;
- transition:.7s;
+ padding:25px 5px;font-style:italic;transition:.7s;
 }
 .envelope.open .paper{transform:translateY(-60px)}
 .envelope.open .env{transform:rotateX(180deg)}
@@ -127,12 +124,36 @@ h2{color:#f3d48b;font-size:32px}
 #fireworks{
  position:fixed;inset:0;pointer-events:none;z-index:7;
 }
+.photo img{cursor:pointer;transition:transform .4s}
+.photo img:active{transform:scale(.97)}
+#photoViewer{
+ display:none;position:fixed;inset:0;z-index:20;
+ background:#08060df5;align-items:center;
+ justify-content:center;padding:20px;
+}
+#photoViewer.open{display:flex}
+#photoViewer img{
+ max-width:95%;max-height:80vh;
+ object-fit:contain;border:1px solid #f5d58a;
+ border-radius:12px;box-shadow:0 0 35px #d8ad5b66;
+}
+#closeViewer{
+ position:absolute;top:25px;right:25px;
+ color:#f5d58a;background:#21182a;
+ border:1px solid gold;border-radius:50%;
+ width:42px;height:42px;font-size:22px;
+}
 </style>
 </head>
 
 <body>
 <div id="stars"></div>
 <canvas id="fireworks"></canvas>
+
+<div id="photoViewer">
+ <button id="closeViewer" onclick="closePhoto()">×</button>
+ <img id="bigPhoto" alt="Abdul memory">
+</div>
 
 <div id="top">
  <span id="chapter">A STORY FOR ABDUL</span>
@@ -158,7 +179,7 @@ h2{color:#f3d48b;font-size:32px}
 <section class="page">
  <div class="kicker">CHAPTER 01 · THE BEGINNING</div>
  <h2>Today is all about YOU.</h2>
- <div class="photo"><img alt="Abdul memory 1"></div>
+ <div class="photo"><img src="./compressed_1798089313167.jpg" alt="Abdul memory 1"></div>
  <div class="caption">THE FIRST MEMORY</div>
  <p class="message">Some people make ordinary days extraordinary. Today, the entire universe is celebrating you.</p>
 </section>
@@ -166,7 +187,7 @@ h2{color:#f3d48b;font-size:32px}
 <section class="page">
  <div class="kicker">CHAPTER 02 · GOLDEN MEMORIES</div>
  <h2>Moments that stay forever.</h2>
- <div class="photo"><img alt="Abdul memory 2"></div>
+ <div class="photo"><img src="./compressed_1798089313301.jpg" alt="Abdul memory 2"></div>
  <div class="caption">A MOMENT TO REMEMBER</div>
  <p class="message">May every photograph become a beautiful memory and every memory bring a reason to smile.</p>
 </section>
@@ -174,7 +195,7 @@ h2{color:#f3d48b;font-size:32px}
 <section class="page">
  <div class="kicker">CHAPTER 03 · THE GOLDEN LIGHT</div>
  <h2>Keep shining, Abdul.</h2>
- <div class="photo"><img alt="Abdul memory 3"></div>
+ <div class="photo"><img src="./compressed_1798089313478.jpg" alt="Abdul memory 3"></div>
  <div class="caption">YOUR OWN LITTLE LIGHT</div>
  <p class="message">May you always find courage in difficult moments and happiness in unexpected places.</p>
 </section>
@@ -182,7 +203,7 @@ h2{color:#f3d48b;font-size:32px}
 <section class="page">
  <div class="kicker">CHAPTER 04 · A NEW JOURNEY</div>
  <h2>Your next adventure begins.</h2>
- <div class="photo"><img alt="Abdul memory 4"></div>
+ <div class="photo"><img src="./compressed_1798089313634.jpg" alt="Abdul memory 4"></div>
  <div class="caption">A NEW CHAPTER</div>
  <p class="message">New dreams, new opportunities, beautiful adventures and countless reasons to celebrate.</p>
 </section>
@@ -190,7 +211,7 @@ h2{color:#f3d48b;font-size:32px}
 <section class="page">
  <div class="kicker">CHAPTER 05 · FOREVER FRAME</div>
  <h2>This memory is yours.</h2>
- <div class="photo"><img alt="Abdul memory 5"></div>
+ <div class="photo"><img src="./compressed_1798089345100.jpg" alt="Abdul memory 5"></div>
  <div class="caption">FOREVER IN THE STORY</div>
  <p class="message">May the people around you bring happiness, the journey bring lessons and life bring wonderful surprises.</p>
 </section>
@@ -275,7 +296,9 @@ function wish(){
  wishCount+" WISHES SENT";
  fireworks(5);
 }
+
 const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5];
+
 function playNote(f){
  if(!ctx||!music)return;
  let t=ctx.currentTime;
@@ -288,6 +311,7 @@ function playNote(f){
  o.connect(g);g.connect(ctx.destination);
  o.start(t);o.stop(t+.75);
 }
+
 function startMusic(){
  if(!music)return;
  if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
@@ -297,6 +321,7 @@ function startMusic(){
  playNote(melody[index++%melody.length]);
  },450);
 }
+
 document.getElementById("music").onclick=()=>{
  music=!music;
  document.getElementById("music").textContent=
@@ -334,6 +359,7 @@ function fireworks(count){
  }
  draw();
 }
+
 const sky=document.getElementById("stars");
 for(let i=0;i<65;i++){
  let s=document.createElement("span");
@@ -346,45 +372,51 @@ for(let i=0;i<65;i++){
  sky.appendChild(s);
 }
 
-// Automatically find compressed photos in the GitHub Pages repository.
-async function loadPhotos(){
- try{
- const owner="abhinavp8210-bit";
- const repoData=await fetch(
- `https://api.github.com/users/${owner}/repos?per_page=100`
- ).then(r=>r.ok?r.json():[]);
- const repo=repoData.find(r=>r.name===owner+".github.io");
- if(!repo)throw Error("Repository not found");
- const files=await fetch(
- `https://api.github.com/repos/${owner}/${repo.name}/contents`
- ).then(r=>r.ok?r.json():[]);
- const photos=files.filter(f=>
- f.type==="file"&&
- /^compressed[_-]?.*\.(jpg|jpeg|png|webp)$/i.test(f.name)
- ).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
- photos.slice(0,5).forEach((f,i)=>{
- if(images[i])images[i].src=f.download_url;
+// Direct photo loading from your GitHub repository
+images.forEach((img,i)=>{
+ img.loading="eager";
+ img.onerror=()=>{
+   img.alt="Photo "+(i+1)+" could not load. Check filename.";
+   img.style.objectFit="contain";
+ };
+});
+
+// Tap any memory photo to view it full-screen
+images.forEach(img=>{
+ img.addEventListener("click",()=>{
+  if(!img.complete||!img.naturalWidth)return;
+  document.getElementById("bigPhoto").src=img.src;
+  document.getElementById("photoViewer").classList.add("open");
  });
- }catch(e){
- console.log("Automatic photo loading unavailable:",e);
- }
+});
+
+function closePhoto(){
+ document.getElementById("photoViewer").classList.remove("open");
+ document.getElementById("bigPhoto").src="";
 }
-loadPhotos();
+document.getElementById("photoViewer").addEventListener("click",e=>{
+ if(e.target.id==="photoViewer")closePhoto();
+});
 
 let startX=0;
 document.addEventListener("touchstart",e=>{
  startX=e.changedTouches[0].screenX;
 },{passive:true});
+
 document.addEventListener("touchend",e=>{
  let dx=e.changedTouches[0].screenX-startX;
+ if(document.getElementById("photoViewer").classList.contains("open"))return;
  if(Math.abs(dx)>80)dx<0?next():back();
 },{passive:true});
+
 document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closePhoto();
  if(e.key==="ArrowRight")next();
  if(e.key==="ArrowLeft")back();
 });
+
 document.getElementById("app").addEventListener("click",e=>{
- if(e.target.closest("button")||e.target.closest(".envelope"))return;
+ if(e.target.closest("button")||e.target.closest(".envelope")||e.target.closest(".photo"))return;
  if(current>0)next();
 });
 </script>
